@@ -1,0 +1,181 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hero { text-align: center; padding: 3rem 1.5rem 2rem; }
+  .badge { display: inline-block; background: var(--color-background-info); color: var(--color-text-info); font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.25rem; letter-spacing: 0.03em; }
+  .domain-name { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 500; color: var(--color-text-primary); line-height: 1.1; margin-bottom: 0.75rem; }
+  .domain-name span { color: #185FA5; }
+  .tagline { font-size: 1.1rem; color: var(--color-text-secondary); max-width: 520px; margin: 0 auto 2rem; line-height: 1.6; }
+  .cta-block { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .cta-main { display: inline-block; background: #185FA5; color: #E6F1FB; font-size: 1rem; font-weight: 500; padding: 14px 36px; border-radius: var(--border-radius-lg); cursor: pointer; border: none; transition: background 0.15s; }
+  .cta-main:hover { background: #0C447C; }
+  .cta-sub { font-size: 13px; color: var(--color-text-secondary); }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 0 1.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 2rem 1.5rem; max-width: 680px; margin: 0 auto; }
+  .stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center; }
+  .stat-num { font-size: 1.5rem; font-weight: 500; color: var(--color-text-primary); }
+  .stat-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.4; }
+  .section { padding: 2rem 1.5rem; max-width: 680px; margin: 0 auto; }
+  .section-title { font-size: 1.1rem; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1rem; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .why-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.1rem; }
+  .why-icon { font-size: 16px; margin-bottom: 6px; }
+  .why-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .why-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .buyers { display: flex; flex-direction: column; gap: 8px; }
+  .buyer-row { display: flex; align-items: center; gap: 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; }
+  .buyer-dot { width: 8px; height: 8px; border-radius: 50%; background: #185FA5; flex-shrink: 0; }
+  .buyer-text { font-size: 13px; color: var(--color-text-primary); }
+  .contact-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; }
+  .contact-card h2 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; text-align: center; }
+  .contact-card p { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.25rem; line-height: 1.6; text-align: center; }
+  .form-row { display: flex; flex-direction: column; gap: 10px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group label { font-size: 12px; color: var(--color-text-secondary); }
+  .form-group input, .form-group textarea { padding: 10px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); font-size: 14px; font-family: var(--font-sans); background: var(--color-background-secondary); color: var(--color-text-primary); resize: vertical; }
+  .form-group textarea { min-height: 90px; }
+  .submit-btn { width: 100%; background: #185FA5; color: #E6F1FB; font-size: 14px; font-weight: 500; padding: 12px; border-radius: var(--border-radius-md); cursor: pointer; border: none; margin-top: 6px; transition: background 0.15s; }
+  .submit-btn:hover { background: #0C447C; }
+  .success-msg { display: none; text-align: center; padding: 1rem; background: var(--color-background-success); border-radius: var(--border-radius-md); color: var(--color-text-success); font-size: 14px; margin-top: 10px; }
+  .marketplaces { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+  .mkt-pill { font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); border-radius: 20px; padding: 4px 12px; }
+  .footer { text-align: center; padding: 1.5rem; font-size: 12px; color: var(--color-text-secondary); border-top: 0.5px solid var(--color-border-tertiary); }
+  @media (max-width: 480px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats .stat-card:last-child { grid-column: 1 / -1; }
+  }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Domain for sale: vibe-coder.uk — premium AI coding domain in a $36 billion market</h2>
+
+<div class="hero">
+  <div class="badge">Domain for sale</div>
+  <div class="domain-name">vibe<span>-coder</span>.uk</div>
+  <p class="tagline">A premium, category-defining domain at the intersection of the hottest trend in tech and the UK's thriving developer economy.</p>
+  <div class="cta-block">
+    <button class="cta-main" onclick="document.getElementById('offer-form').scrollIntoView({behavior:'smooth'})">Make an offer</button>
+    <span class="cta-sub">Secure checkout via Escrow.com &middot; Fast transfer</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">$325B</div>
+    <div class="stat-label">Projected market size by 2040</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">36.8%</div>
+    <div class="stat-label">Annual market growth rate</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">92%</div>
+    <div class="stat-label">US devs using AI coding tools daily</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <p class="section-title">Why this domain is valuable</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">&#9650;</div>
+      <div class="why-title">Word of the year</div>
+      <div class="why-desc">Collins Dictionary named "vibe coding" its word of the year for 2025 — coined by OpenAI co-founder Andrej Karpathy.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">&#9650;</div>
+      <div class="why-title">Exact-match keyword</div>
+      <div class="why-desc">Vibe-coder.uk is a clean, memorable exact-match for one of the fastest-rising search terms in tech.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">&#9650;</div>
+      <div class="why-title">UK market premium</div>
+      <div class="why-desc">.uk TLDs command strong trust and SEO weight in the UK, Europe's largest developer market.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">&#9650;</div>
+      <div class="why-title">Category leader potential</div>
+      <div class="why-desc">Perfect anchor for a platform, newsletter, course, community, or AI tool competing in a $36B+ market.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <p class="section-title">Who should buy this</p>
+  <div class="buyers">
+    <div class="buyer-row"><div class="buyer-dot"></div><div class="buyer-text">AI coding tools &amp; IDEs (Cursor, Replit, Lovable competitors)</div></div>
+    <div class="buyer-row"><div class="buyer-dot"></div><div class="buyer-text">Developer education platforms &amp; bootcamps</div></div>
+    <div class="buyer-row"><div class="buyer-dot"></div><div class="buyer-text">Tech media, newsletters &amp; YouTube channels</div></div>
+    <div class="buyer-row"><div class="buyer-dot"></div><div class="buyer-text">VC-backed startups targeting the UK dev market</div></div>
+    <div class="buyer-row"><div class="buyer-dot"></div><div class="buyer-text">Agencies &amp; consultancies offering AI development services</div></div>
+    <div class="buyer-row"><div class="buyer-dot"></div><div class="buyer-text">Community builders &amp; SaaS founders in the AI-dev space</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="offer-form">
+  <div class="contact-card">
+    <h2>Ready to own this domain?</h2>
+    <p>Serious offers considered. Escrow available for buyer protection. Transfer within 24 hours of cleared payment.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="f-name" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label>Your email</label>
+        <input type="email" id="f-email" placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Your offer (GBP)</label>
+        <input type="text" id="f-offer" placeholder="e.g. £1,500" />
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea id="f-msg" placeholder="Tell us what you're building..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="sendOffer()">Send offer</button>
+      <div class="success-msg" id="success-msg">Your offer has been sent! We'll be in touch within 24 hours.</div>
+    </div>
+    <div class="marketplaces">
+      <span class="mkt-pill">Also listed on Sedo</span>
+      <span class="mkt-pill">Dan.com</span>
+      <span class="mkt-pill">Afternic</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">vibe-coder.uk &middot; Premium domain for sale &middot; Inquiries via gonzalezrovera.pj@gmail.com</div>
+
+<script>
+function sendOffer() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const offer = document.getElementById('f-offer').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+
+  if (!name || !email || !offer) {
+    alert('Please fill in your name, email, and offer amount.');
+    return;
+  }
+
+  const subject = encodeURIComponent('Offer for vibe-coder.uk from ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Offer: ' + offer + '\n\n' +
+    (msg ? 'Message:\n' + msg : '')
+  );
+
+  window.location.href = 'mailto:gonzalezrovera.pj@gmail.com?subject=' + subject + '&body=' + body;
+
+  document.getElementById('success-msg').style.display = 'block';
+}
+</script>
